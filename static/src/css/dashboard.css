@@ -1,0 +1,58 @@
+.dashboard-cards .card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 8px;
+}
+
+.dashboard-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+}
+
+.dashboard-cards .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dashboard-cards .card-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Màu sắc cho các card */
+.dashboard-cards .card-total {
+    background: linear-gradient(to right, #4776e6, #8e54e9);
+    color: white;
+}
+
+.dashboard-cards .card-completed {
+    background: linear-gradient(to right, #11998e, #38ef7d);
+    color: white;
+}
+
+.dashboard-cards .card-rate {
+    background: linear-gradient(to right, #f857a6, #ff5858);
+    color: white;
+}
+
+.dashboard-cards .card-overdue {
+    background: linear-gradient(to right, #eb3349, #f45c43);
+    color: white;
+}
+
+/* Định dạng cho phần thống kê */
+.badge-pill {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 5px 12px;
+}
+
+.card-header {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #eee;
+}
+
+.card .table td {
+    vertical-align: middle;
+    font-weight: 500;
+} 

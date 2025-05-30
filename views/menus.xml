@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action để mở dashboard -->
+    <record id="action_customer_care_dashboard" model="ir.actions.client">
+        <field name="name">Bảng điều khiển chăm sóc khách hàng</field>
+        <field name="tag">customer_care_dashboard</field>
+        <field name="target">main</field>
+    </record>
+    
+    <!-- Menu item -->
+    <menuitem id="menu_customer_care_dashboard"
+              name="Bảng điều khiển CSKH"
+              parent="project.menu_project_report"
+              action="action_customer_care_dashboard"
+              sequence="10"/>
+</odoo> 

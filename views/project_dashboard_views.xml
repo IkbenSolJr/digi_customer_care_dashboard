@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dashboard_template">
+        <t t-call="web.layout">
+            <t t-set="title">Bảng điều khiển chăm sóc khách hàng</t>
+            <div class="container-fluid mt-3">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2>Bảng điều khiển chăm sóc khách hàng</h2>
+                    </div>
+                </div>
+                
+                <!-- KPI Cards -->
+                <div class="row dashboard-cards mb-4">
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card card-total shadow">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Tổng số khách hàng</h5>
+                                <h2 class="card-text" id="total-customers">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card card-completed shadow">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Đã hoàn thành</h5>
+                                <h2 class="card-text" id="completed">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card card-rate shadow">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Tỷ lệ hoàn thành</h5>
+                                <h2 class="card-text" id="completion-rate">0%</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="card card-overdue shadow">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Quá hạn</h5>
+                                <h2 class="card-text" id="overdue">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department Stats & Critical Areas -->
+                <div class="row">
+                    <!-- Department Stats -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card shadow h-100">
+                            <div class="card-header">
+                                <h5 class="mb-0">Thống kê theo phòng ban</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-borderless">
+                                        <tbody>
+                                            <tr>
+                                                <td>Phòng đào tạo</td>
+                                                <td><span class="badge badge-pill badge-primary" id="dept-training">0</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Phòng tiếng Anh</td>
+                                                <td><span class="badge badge-pill badge-success" id="dept-english">0</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Phòng hồ sơ</td>
+                                                <td><span class="badge badge-pill badge-info" id="dept-document">0</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Critical Areas -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card shadow h-100">
+                            <div class="card-header">
+                                <h5 class="mb-0">Khu vực quan trọng cần chú ý</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group" id="dashboard-critical">
+                                    <!-- Dynamic content will be placed here -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filter options -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header">
+                                <h5 class="mb-0">Bộ lọc</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="select-quarter">Quý</label>
+                                        <select class="form-control" id="select-quarter">
+                                            <option value="Q1">Quý 1</option>
+                                            <option value="Q2">Quý 2</option>
+                                            <option value="Q3">Quý 3</option>
+                                            <option value="Q4">Quý 4</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="select-year">Năm</label>
+                                        <select class="form-control" id="select-year">
+                                            <!-- Dynamic content -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="btn-filter">&nbsp;</label>
+                                        <button class="btn btn-primary w-100" id="btn-filter">Lọc</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo> 
