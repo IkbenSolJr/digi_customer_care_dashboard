@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dss_dashboard_customer_admin,dss.dashboard.customer.admin,model_dss_dashboard_customer,base.group_system,1,1,1,1
+access_dss_dashboard_customer_user,dss.dashboard.customer.user,model_dss_dashboard_customer,base.group_user,1,0,0,0
+access_dss_dashboard_analytics_admin,dss.dashboard.analytics.admin,model_dss_dashboard_analytics,base.group_system,1,1,1,1
+access_dss_dashboard_analytics_user,dss.dashboard.analytics.user,model_dss_dashboard_analytics,base.group_user,1,0,0,0

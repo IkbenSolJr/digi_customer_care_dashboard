@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Tạo record dashboard mặc định -->
+        <record id="default_dashboard" model="dss.dashboard.analytics">
+            <field name="name">Dashboard Tổng Quan DSS</field>
+        </record>
+    </data>
+</odoo>

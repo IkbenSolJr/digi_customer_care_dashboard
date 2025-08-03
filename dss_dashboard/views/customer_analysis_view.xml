@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer Analytics Tree View -->
+    <record id="view_dss_dashboard_customer_tree" model="ir.ui.view">
+        <field name="name">dss.dashboard.customer.tree</field>
+        <field name="model">dss.dashboard.customer</field>
+        <field name="arch" type="xml">
+            <tree string="Phân Tích Khách Hàng" create="false" edit="false">
+                <field name="mskh"/>
+                <field name="customer_name"/>
+                <field name="visa_type"/>
+                <field name="status"/>
+                <field name="consultant"/>
+                <field name="contract_date"/>
+                <field name="months_signed"/>
+                <field name="vocational_status"/>
+                <field name="profession_current"/>
+                <field name="english_level"/>
+                <field name="pte_score"/>
+                <field name="ielts_score"/>
+                <field name="has_certificate" widget="boolean"/>
+                <field name="document_status"/>
+                <field name="has_job_offer" widget="boolean"/>
+                <field name="interview_status"/>
+                <field name="visa_result"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Customer Analytics Search View -->
+    <record id="view_dss_dashboard_customer_search" model="ir.ui.view">
+        <field name="name">dss.dashboard.customer.search</field>
+        <field name="model">dss.dashboard.customer</field>
+        <field name="arch" type="xml">
+            <search string="Tìm Kiếm Khách Hàng">
+                <field name="customer_name"/>
+                <field name="mskh"/>
+                <field name="consultant"/>
+                <field name="profession_current"/>
+                
+                <filter string="Đang Active" name="active" 
+                        domain="[('status', '=', 'active')]"/>
+                <filter string="Visa Granted" name="granted" 
+                        domain="[('visa_result', '=', 'granted')]"/>
+                <filter string="Có Job Offer" name="has_jo" 
+                        domain="[('has_job_offer', '=', True)]"/>
+                <filter string="Đậu Phỏng Vấn" name="passed_interview" 
+                        domain="[('interview_status', '=', 'passed')]"/>
+                
+                <separator/>
+                
+                <group expand="0" string="Nhóm Theo">
+                    <filter string="Loại Visa" name="group_visa" 
+                            context="{'group_by': 'visa_type'}"/>
+                    <filter string="Trạng Thái" name="group_status" 
+                            context="{'group_by': 'status'}"/>
+                    <filter string="Cố Vấn Viên" name="group_consultant" 
+                            context="{'group_by': 'consultant'}"/>
+                    <filter string="Nghề Hiện Tại" name="group_profession" 
+                            context="{'group_by': 'profession_current'}"/>
+                    <filter string="Trình Độ TA" name="group_english" 
+                            context="{'group_by': 'english_level'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Customer Analytics Action -->
+    <record id="action_dss_customer_analytics" model="ir.actions.act_window">
+        <field name="name">Phân Tích Khách Hàng</field>
+        <field name="res_model">dss.dashboard.customer</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="search_view_id" ref="view_dss_dashboard_customer_search"/>
+        <field name="context">{
+            'search_default_active': 1,
+            'search_default_group_visa': 1
+        }</field>
+    </record>
+</odoo>
