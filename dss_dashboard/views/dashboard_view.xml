@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Analytics Form View -->
+    <record id="view_dss_dashboard_form" model="ir.ui.view">
+        <field name="name">dss.dashboard.analytics.form</field>
+        <field name="model">dss.dashboard.analytics</field>
+        <field name="arch" type="xml">
+            <form string="DSS Dashboard Analytics" create="false" edit="false">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_pending_interviews" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_interviews" widget="statinfo" string="Chờ PV"/>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    
+                    <!-- KPI Cards Row -->
+                    <div class="row mt16">
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="card dashboard-card bg-primary">
+                                <div class="card-body text-center text-white">
+                                    <field name="total_customers" widget="integer"/>
+                                    <h6>Tổng Khách Hàng</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="card dashboard-card bg-success">
+                                <div class="card-body text-center text-white">
+                                    <field name="active_customers" widget="integer"/>
+                                    <h6>Đang Active</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="card dashboard-card bg-info">
+                                <div class="card-body text-center text-white">
+                                    <field name="granted_visas" widget="integer"/>
+                                    <h6>Visa Granted</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="card dashboard-card bg-warning">
+                                <div class="card-body text-center text-white">
+                                    <field name="pending_interviews" widget="integer"/>
+                                    <h6>Chờ Phỏng Vấn</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Row -->
+                    <div class="row mt32">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Phân Bố Theo Loại Visa</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="visa-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Visa 482:</span>
+                                            <field name="visa_482_count" widget="integer"/>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Visa 500:</span>
+                                            <field name="visa_500_count" widget="integer"/>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Visa 407:</span>
+                                            <field name="visa_407_count" widget="integer"/>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Canada WP:</span>
+                                            <field name="canada_count" widget="integer"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Thống Kê Đào Tạo</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="training-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Hoàn Thành Nghề:</span>
+                                            <field name="vocational_completed" widget="integer"/>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Có Chứng Chỉ TA:</span>
+                                            <field name="english_certified" widget="integer"/>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Tỷ Lệ Có JO:</span>
+                                            <field name="job_offer_rate" widget="float" digits="[16,1]"/>%
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Dashboard Action -->
+    <record id="action_dss_dashboard" model="ir.actions.act_window">
+        <field name="name">DSS Dashboard</field>
+        <field name="res_model">dss.dashboard.analytics</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

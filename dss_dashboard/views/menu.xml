@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Dashboard Menu -->
+    <menuitem id="menu_dss_dashboard_main"
+              name="DSS Dashboard"
+              sequence="5"
+              web_icon="dss_dashboard,static/description/icon.png"/>
+    
+    <!-- Dashboard Analytics Menu -->
+    <menuitem id="menu_dss_dashboard_analytics"
+              name="Dashboard Tổng Quan"
+              parent="menu_dss_dashboard_main"
+              action="action_dss_dashboard"
+              sequence="10"/>
+    
+    <!-- Customer Analytics Menu -->
+    <menuitem id="menu_dss_customer_analytics"
+              name="Phân Tích Khách Hàng"
+              parent="menu_dss_dashboard_main"
+              action="action_dss_customer_analytics"
+              sequence="20"/>
+</odoo>
